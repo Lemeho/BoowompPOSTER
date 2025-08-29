@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="files/images/icon.png">
+        <title>New Post</title>
+    </head>
+    <body>
+        <div class="main">
+            <h1>Новый пост</h1>
+            <div class="newpost">
+                <div class="postimg">
+                    <input type="file" class="new" id="newarrow" accept="image/png, video/mp4">
+                    <label for="newarrow" class="test">🡇</label>
+                </div>
+                <div class="postinfo">
+                    <div>
+                        <textarea class="inputinfo" rows="7" id="comment"></textarea>
+                        <label for="comment" class="infolabels">Комментарий к посту</label>
+                    </div>
+                    <div>
+                        <input class="inputinfo" id="tags" disabled>
+                        <input type="checkbox"><label for="tags" class="infolabels">Теги Тик-Ток</label>
+                    </div>
+                    <div>
+                        <input class="inputinfo" id="tags" disabled>
+                        <input type="checkbox"><label for="tags" class="infolabels">Теги Телеграм</label>
+                    </div>
+                    <div>
+                        <input type="datetime-local" class="inputinfo" id="date">
+                        <label for="date" class="infolabels">Дата/время выхода</label>
+                    </div>
+                    <div>
+                        <div class="more" id="moreforpost">
+                            <div class="leftarrow">🢐</div>
+                            <div class="wheel">.</div>
+                            <div class="rightarrow">🢒</div>
+                        </div>
+                        <label for="moreforpost" class="infolabels">Прилагающееся</label>
+                    </div>
+                </div>
+            </div>
+            <div class="blank">.</div>
+            <div class="desbuttons">
+                <a href="index.html"><button class="buttondes">Назад</button></a>
+                <button class="buttondes">Пост сейчас</button>
+                <button class="buttondes">Запланировать</button>
+            </div>
+        </div>
+    </body>
+</html>

@@ -19,6 +19,16 @@ p {
     font-family: DigitalStrip;
 }
 
+button {
+    font-family: DigitalStrip;
+    background-color: rgb(255,255,255);
+    border: solid;
+    border-width: 2px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
 .main {
     position: absolute;
     display:block;
@@ -46,6 +56,7 @@ p {
     text-align: center;
     font-size: 20pt;
     margin-bottom: 10px;
+    width:100%;
 }
 
 .new {
@@ -53,10 +64,14 @@ p {
 }
 
 .test {
-    font-size: 40pt;
+    font-size: 80pt;
 }
 
 .add:hover {
+    color:rgba(0, 0, 0, 0.8);
+}
+
+.test:hover {
     color:rgba(0, 0, 0, 0.8);
 }
 
@@ -87,4 +102,106 @@ p {
 
 .img:hover {
     opacity: 0.8;
+}
+
+.newpost {
+    display:flex;
+    padding:1%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height:100%;
+}
+
+.postimg {
+    width:40%;
+    text-align: center;
+    border:solid;
+    border-color: rgb(0, 0, 0);
+    border-width: 2px;
+    border-radius: 20px;
+    justify-content: center;
+    align-content: center;
+
+}
+
+.postinfo {
+    width:55%;
+    margin-left: 10px;
+    padding-top: 2%;
+    display:flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 10px;
+    
+}
+
+.inputinfo {
+    border: solid;
+    border-color: rgb(0, 0, 0);
+    border-width: 2px;
+    border-radius: 10px;
+    resize: none;
+    width: 95%;
+}
+
+.more {
+    border: solid;
+    border-color: rgb(0, 0, 0);
+    border-width: 2px;
+    border-radius: 10px;
+    width: 97%;
+    height: 100px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    /*color: rgba(0, 0, 0, 0);*/
+}
+
+.infolabels {
+    font-family: DigitalStrip;
+    font-size: 12pt;
+}
+
+.desbuttons {
+    width: 100%;
+    height: 50px;
+}
+
+.blank {
+    color: rgba(0, 0, 0, 0);
+}
+
+.buttondes{
+    height: 90%;
+    width: 32%;
+}
+
+.buttondes:hover {
+    color: rgba(0, 0, 0, 0.8);
+}
+
+.leftarrow, .rightarrow {
+    width: 10%;
+    height: 100%;
+    font-size: 40pt;
+    justify-content: center;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.leftarrow {
+    border-right: solid;
+    border-right-width: 2px;
+}
+
+.rightarrow {
+    border-left: solid;
+    border-left-width: 2px;
+}
+
+.wheel {
+    width: 78%;
+    color: rgba(0, 0, 0, 0);
 }
