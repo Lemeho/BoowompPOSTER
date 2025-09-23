@@ -229,3 +229,9 @@ button {
     flex-direction: column;
     flex-wrap: wrap;
 }
+
+.remove-btn {
+    border-color: crimson;
+    color:white;
+    background-color: red;
+}

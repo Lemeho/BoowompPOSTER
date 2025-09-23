@@ -42,7 +42,7 @@
                 <div>
                     <div class="more" id="moreforpost">
                         <div class="leftarrow">🢐</div>
-                        <div class="wheel">.</div>
+                        <div class="wheel" id="wheel">.</div>
                         <div class="rightarrow">🢒</div>
                     </div>
                     <label for="moreforpost" class="infolabels">Прилагающееся</label>
@@ -95,6 +95,7 @@
     updatetags()
 
     const preview = document.getElementById('previewdiv')
+    const more = document.getElementById('wheel')
 
     document.getElementById('tagcheck').onchange = function () {
         document.getElementById('tags').disabled = !this.checked;
@@ -155,13 +156,63 @@
     function handleFileSelect(event) {
         const files = event.target.files;
         preview.innerHTML = '';
-
+        more.innerHTML = ''; // Очищаем дополнительный div
+        
         if (files && files.length > 0) {
-            for (const file of files) {
+            // Обрабатываем первый файл для основного div
+            const firstFile = files[0];
+            if (firstFile.type.match('image/png') || firstFile.type.match('video/mp4')) {
+                const urlimg = URL.createObjectURL(firstFile);
+
+                const mediaElement = firstFile.type.match('video/mp4') 
+                    ? document.createElement('video')
+                    : document.createElement('img');
+
+                mediaElement.src = urlimg;
+                mediaElement.controls = firstFile.type.match('video/mp4');
+                mediaElement.style.maxWidth = '100%';
+
+                mediaElement.onload = function() {
+                    URL.revokeObjectURL(urlimg);
+                };
+
+                if (firstFile.type.match('video/mp4')) {
+                    mediaElement.onloadeddata = function() {
+                        URL.revokeObjectURL(urlimg);
+                    };
+                }
+
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'remove-btn';
+                removeBtn.textContent = '×';
+                removeBtn.onclick = function() {
+                    previewItem.remove();
+                    URL.revokeObjectURL(urlimg);
+                    if (preview.children.length === 0 && more.children.length === 0) {
+                        defaultnew();
+                    } else if (more.children.length > 0) {
+                        // Если есть файлы в дополнительном div, перемещаем первый из них в основной
+                        const firstMoreItem = more.children[0];
+                        more.removeChild(firstMoreItem);
+                        preview.appendChild(firstMoreItem);
+                    }
+                };
+
+                previewItem.appendChild(mediaElement);
+                previewItem.appendChild(removeBtn);
+                preview.appendChild(previewItem);
+            }
+
+            // Обрабатываем остальные файлы для дополнительного div
+            for (let i = 1; i < files.length; i++) {
+                const file = files[i];
                 if (!file.type.match('image/png') && !file.type.match('video/mp4')) {
                     continue;
                 }
-                
+
                 const urlimg = URL.createObjectURL(file);
 
                 const mediaElement = file.type.match('video/mp4') 
@@ -191,15 +242,14 @@
                 removeBtn.onclick = function() {
                     previewItem.remove();
                     URL.revokeObjectURL(urlimg);
-                    // Если это последний элемент, восстанавливаем input
-                    if (preview.children.length === 0) {
+                    if (preview.children.length === 0 && more.children.length === 0) {
                         defaultnew();
                     }
                 };
 
                 previewItem.appendChild(mediaElement);
                 previewItem.appendChild(removeBtn);
-                preview.appendChild(previewItem);
+                more.appendChild(previewItem);
             }
         }
     }
