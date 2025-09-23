@@ -1,2 +1,2 @@
 # BoowompPOSTER
-App for crosspost in tik-tok/telegram
+App for sheduling posts in tik-tok

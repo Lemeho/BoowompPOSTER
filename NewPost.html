@@ -1,51 +1,210 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" href="files/images/icon.png">
-        <title>New Post</title>
-    </head>
-    <body>
-        <div class="main">
-            <h1>Новый пост</h1>
-            <div class="newpost">
-                <div class="postimg">
-                    <input type="file" class="new" id="newarrow" accept="image/png, video/mp4">
-                    <label for="newarrow" class="test">🡇</label>
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="files/images/icon.png">
+    <title>New Post</title>
+</head>
+
+<body>
+    <div class="main">
+        <h1>Новый пост</h1>
+        <div class="newpost">
+            <div class="postimg" id="previewdiv"></div>
+            <div class="postinfo">
+                <div>
+                    <textarea class="inputinfo" rows="5" id="comment"></textarea>
+                    <label for="comment" class="infolabels">Комментарий к посту</label>
                 </div>
-                <div class="postinfo">
-                    <div>
-                        <textarea class="inputinfo" rows="7" id="comment"></textarea>
-                        <label for="comment" class="infolabels">Комментарий к посту</label>
+                <div>
+                    <input class="inputinfo" id="tags" autocomplete="off" disabled>
+                    <input type="checkbox" id="tagcheck" off><label for="tags" class="infolabels">Редактировать теги</label>
+                </div>
+                <div class="tagbox">
+                    <div class="taggroups">
+                        <div><input type="checkbox" id="lgbt"><label for="lgbt" class="infolabels">Голубая тема</label></div>
+                        <div><input type="checkbox" id="nsfw"><label for="nsfw" class="infolabels">Спайси тема</label></div>
+                        <div><input type="checkbox" id="cute"><label for="cute" class="infolabels">Милота</label></div>
+                        <div><input type="checkbox" id="oc"><label for="oc" class="infolabels">Орижинал перс</label></div>
                     </div>
-                    <div>
-                        <input class="inputinfo" id="tags" disabled>
-                        <input type="checkbox"><label for="tags" class="infolabels">Теги Тик-Ток</label>
-                    </div>
-                    <div>
-                        <input class="inputinfo" id="tags" disabled>
-                        <input type="checkbox"><label for="tags" class="infolabels">Теги Телеграм</label>
-                    </div>
-                    <div>
-                        <input type="datetime-local" class="inputinfo" id="date">
-                        <label for="date" class="infolabels">Дата/время выхода</label>
-                    </div>
-                    <div>
-                        <div class="more" id="moreforpost">
-                            <div class="leftarrow">🢐</div>
-                            <div class="wheel">.</div>
-                            <div class="rightarrow">🢒</div>
-                        </div>
-                        <label for="moreforpost" class="infolabels">Прилагающееся</label>
+                    <div class="taggroups">
+                        <div><input type="checkbox" id="" disabled><label for="" class="infolabels">Пусто</label></div>
+                        <div><input type="checkbox" id="" disabled><label for="" class="infolabels">Пусто</label></div>
+                        <div><input type="checkbox" id="" disabled><label for="" class="infolabels">Пусто</label></div>
+                        <div><input type="checkbox" id="" disabled><label for="" class="infolabels">Пусто</label></div>
                     </div>
                 </div>
-            </div>
-            <div class="blank">.</div>
-            <div class="desbuttons">
-                <a href="index.html"><button class="buttondes">Назад</button></a>
-                <button class="buttondes">Пост сейчас</button>
-                <button class="buttondes">Запланировать</button>
+                <div>
+                    <input type="datetime-local" class="inputinfo" id="date">
+                    <label for="date" class="infolabels">Дата/время выхода</label>
+                </div>
+                <div>
+                    <div class="more" id="moreforpost">
+                        <div class="leftarrow">🢐</div>
+                        <div class="wheel">.</div>
+                        <div class="rightarrow">🢒</div>
+                    </div>
+                    <label for="moreforpost" class="infolabels">Прилагающееся</label>
+                </div>
             </div>
         </div>
-    </body>
+        <div class="blank">.</div>
+        <div class="desbuttons">
+            <a href="index.html"><button class="buttondes">Назад</button></a>
+            <button class="buttondes">Пост сейчас</button>
+            <button class="buttondes">Запланировать</button>
+        </div>
+    </div>
+</body>
+<script>
+    alltags = [];
+    lgbttags = ['#lgbt #лгбт '];
+    nsfwtags = ['#spicy #full '];
+    cutetags = ['#cute #мило #милота '];
+    octags = ['#oc #ос #оп ']
+    defaulttags = ["#рек #fyp #furry #фурри #ru #russian #русский #ру #перевод #переводкомикса #translation "];
+
+    function defaultnew() {
+        const inp = document.createElement('input');
+        inp.setAttribute('class', 'new');
+        inp.setAttribute('type', 'file');
+        inp.setAttribute('id', 'newarrow');
+        inp.setAttribute('accept', 'image/png, video/mp4');
+        inp.setAttribute('multiple', 'multiple')
+
+        const arrow = document.createElement('label')
+        arrow.textContent = '🡇'
+        arrow.htmlFor = 'newarrow'
+        arrow.className = 'test'
+
+        preview.innerHTML = '';
+        preview.appendChild(inp);
+        preview.appendChild(arrow);
+
+        inp.addEventListener('change', handleFileSelect);
+    };
+
+    function updatetags() {
+        document.getElementById('tags').value = alltags.join('');
+        const input = document.getElementById('tags');
+        input.scrollLeft = input.scrollWidth;
+    }
+
+    alltags.push(defaulttags)
+    updatetags()
+
+    const preview = document.getElementById('previewdiv')
+
+    document.getElementById('tagcheck').onchange = function () {
+        document.getElementById('tags').disabled = !this.checked;
+    };
+
+    document.getElementById('lgbt').onchange = function () {
+        if (this.checked) {
+            alltags.push(lgbttags)
+        }
+        else {
+            const index = alltags.findIndex(item => item === lgbttags);
+            if (index !== -1) {
+                alltags.splice(index, 1);
+            }
+        }
+        updatetags()
+    }
+
+    document.getElementById('cute').onchange = function () {
+        if (this.checked) {
+            alltags.push(cutetags)
+        }
+        else {
+            const index = alltags.findIndex(item => item === cutetags);
+            if (index !== -1) {
+                alltags.splice(index, 1);
+            }
+        }
+        updatetags()
+    }
+
+    document.getElementById('oc').onchange = function () {
+        if (this.checked) {
+            alltags.push(octags)
+        }
+        else {
+            const index = alltags.findIndex(item => item === octags);
+            if (index !== -1) {
+                alltags.splice(index, 1);
+            }
+        }
+        updatetags()
+    }
+
+    document.getElementById('nsfw').onchange = function () {
+        if (this.checked) {
+            alltags.push(nsfwtags)
+        }
+        else {
+            const index = alltags.findIndex(item => item === nsfwtags);
+            if (index !== -1) {
+                alltags.splice(index, 1);
+            }
+        }
+        updatetags()
+    }
+
+    function handleFileSelect(event) {
+        const files = event.target.files;
+        preview.innerHTML = '';
+
+        if (files && files.length > 0) {
+            for (const file of files) {
+                if (!file.type.match('image/png') && !file.type.match('video/mp4')) {
+                    continue;
+                }
+                
+                const urlimg = URL.createObjectURL(file);
+
+                const mediaElement = file.type.match('video/mp4') 
+                    ? document.createElement('video')
+                    : document.createElement('img');
+
+                mediaElement.src = urlimg;
+                mediaElement.controls = file.type.match('video/mp4');
+                mediaElement.style.maxWidth = '100%';
+
+                mediaElement.onload = function() {
+                    URL.revokeObjectURL(urlimg);
+                };
+
+                if (file.type.match('video/mp4')) {
+                    mediaElement.onloadeddata = function() {
+                        URL.revokeObjectURL(urlimg);
+                    };
+                }
+
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'remove-btn';
+                removeBtn.textContent = '×';
+                removeBtn.onclick = function() {
+                    previewItem.remove();
+                    URL.revokeObjectURL(urlimg);
+                    // Если это последний элемент, восстанавливаем input
+                    if (preview.children.length === 0) {
+                        defaultnew();
+                    }
+                };
+
+                previewItem.appendChild(mediaElement);
+                previewItem.appendChild(removeBtn);
+                preview.appendChild(previewItem);
+            }
+        }
+    }
+    window.onload = function() {
+        defaultnew();
+    };
+</script>
 </html>

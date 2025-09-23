@@ -64,7 +64,17 @@ button {
 }
 
 .test {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    cursor: pointer;
+    place-items: center;
+    color: black;
     font-size: 80pt;
+}
+
+.label:hover {
+    opacity: 30%;
 }
 
 .add:hover {
@@ -142,6 +152,7 @@ button {
     border-radius: 10px;
     resize: none;
     width: 95%;
+
 }
 
 .more {
@@ -204,4 +215,17 @@ button {
 .wheel {
     width: 78%;
     color: rgba(0, 0, 0, 0);
+}
+
+.tagbox {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    
+}
+
+.taggroups {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
 }
